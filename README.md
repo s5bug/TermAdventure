@@ -7,7 +7,9 @@ this repository, install the Go language binary and run
 
         go build -ldflags "-X main.encryption_key=example_key_1234"
 
-in this repository.
+in this repository. Make sure that the encryption key is some multiple of 8
+bytes larger than 16 (i.e. `12345678abcdefgh` is valid, but `12345678abcdefg`
+and `12345678abcdefghi` are not).
 
 The respective levels (or stages) of your challenges (shell sessions the
 runners start) are described in `.ta` files. Levels are separated by Markdown
@@ -77,3 +79,27 @@ enter the level denoted by this hash, you can reverse-lookup the name of that
 level by executing
 
         $ ./term-adventure --detect-level ./sample.ta $HASH $HOMEDIR
+    
+## about the sample challenge
+
+Each challenge starts with two base parts: a template file
+(`sample_challenge.tpl`) and a variables file (`sample_challenge.yaml`). From
+these, one should generate a `.ta` file that fills in the template with the
+variables:
+
+```
+./term-adventure -generate-from-template sample_challenge.tpl > sample_challenge.ta
+```
+
+(If the variables filename before `.yaml` differs from the template's filename
+before `.tpl`, the `.yaml` file can be explicitly specified as another
+argument.)
+
+One can then encrypt the `.ta` file:
+
+```
+./term-adventure -enc sample_challenge.ta > sample_challenge.ta.enc
+```
+
+Then the provided `sample_challenge.sh` can be modified as-needed to point to
+the correct `CHALLENGE_FILE` and `TA_BIN`.
