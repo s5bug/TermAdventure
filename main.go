@@ -1,13 +1,13 @@
 package main
 
 import (
-	"./levels"
 	"flag"
 	"fmt"
 	"io/ioutil"
 	"log"
 	"os"
 	"strings"
+	"term-adventure/levels"
 )
 
 var encryption_key string

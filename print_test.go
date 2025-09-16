@@ -1,7 +1,7 @@
 package main
 
 import (
-	"./levels"
+	"term-adventure/levels"
 )
 
 // Test that tries to simulate condition with "last line counter overflow"
@@ -16,7 +16,7 @@ func ExampleLastLineCounterOverflow() {
 		var space = []byte{10}
 		keypress <- space
 	}()
-	levels.PrettyPrintText(markdown_text, keypress, false)
+	levels.PrettyPrintText(markdown_text, keypress, false, 50)
 	// Output:
 	// testing sequence for last line counter overflow
 }
